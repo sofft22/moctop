@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LegalModal } from "./LegalModal";
 
+const DEV_WHATSAPP = "2347072789513"; // Soft Dev WhatsApp (07072789513)
+
 export function Footer() {
   const router = useRouter();
   const pathname = usePathname();
@@ -16,6 +18,10 @@ export function Footer() {
     setLegalType(type);
     setLegalModalOpen(true);
   };
+
+  const devWhatsappLink = `https://wa.me/${DEV_WHATSAPP}?text=${encodeURIComponent(
+    "Hi Soft Dev! I'm messaging you from the website."
+  )}`;
 
   // Exact same smooth-scroll logic as your Header
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, item: any) => {
@@ -129,10 +135,20 @@ export function Footer() {
         </div>
 
         {/* BOTTOM BAR */}
-        <div className="flex flex-col items-center justify-between pt-8 gap-4 md:flex-row">
+        <div className="flex flex-col md:flex-row items-center justify-between pt-8 gap-4">
           <p className="text-[9px] md:text-[10px] uppercase tracking-[0.1em] text-center md:text-left text-white/50" style={{ fontFamily: 'var(--font-inter), sans-serif' }}>
             © {new Date().getFullYear()} Mocktopia Treats. All rights reserved.
           </p>
+
+          <a
+            href={devWhatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[11px] md:text-[13px] uppercase tracking-[0.12em] text-white/70 hover:text-white transition-colors italic"
+            style={{ fontFamily: 'var(--font-cormorant), serif' }}
+          >
+            Built by Soft Dev
+          </a>
         </div>
 
       </div>
